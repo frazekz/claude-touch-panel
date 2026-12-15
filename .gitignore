@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.log
+# your own data file for --data, if you keep it inside the repo
+my-data.json
