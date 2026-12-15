@@ -8,6 +8,8 @@ The GIFs and screenshots use **invented data**: a fictional e-bike brand, with m
 names. This public edition is a **cleaned, reduced port** of the panel on my desk, not a drop-in copy of the live
 setup. On my desk it runs in Italian; here the labels are in English.
 
+**[Try the live demo](https://frazekz.github.io/claude-touch-panel/demo/)** (best in a desktop browser).
+
 ![The panel touring its four screens](docs/tour.gif)
 
 > [!NOTE]
@@ -163,8 +165,9 @@ The code speaks Italian, because that's the language I worked in. A small glossa
 
 ## Try the demo
 
-No install needed: open [`demo/index.html`](demo/index.html) in a browser. The layout is 2560×720 and scales down to
-fit the window. Or serve it:
+No install needed: the [live demo](https://frazekz.github.io/claude-touch-panel/demo/) runs in the browser with the
+invented data. The layout is 2560×720 and scales down to fit the window. To run it locally, open `demo/index.html` from
+a clone, or serve it:
 
 ```powershell
 python -m http.server 8000 --directory demo
