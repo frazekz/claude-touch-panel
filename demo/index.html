@@ -2149,11 +2149,13 @@
     document.querySelectorAll('.tab').forEach((b, j) => b.classList.toggle('attiva', i === j));
   }
 
+  // a face opens the session on the monitor; the card on the panel too only in the demo or with ?schede=1
+  const SCHEDA_DALLE_FACCE = !!window.DEMO_DATA || new URLSearchParams(location.search).get('schede') === '1';
   function tocco(t) {
     if (t.dataset.sessione) {
       toccate.set(t.dataset.sessione, Date.now());
       apri(`sessione=${encodeURIComponent(t.dataset.sessione)}`);
-      if (!t.classList.contains('faccia')) apriScheda(t.dataset.sessione);
+      if (SCHEDA_DALLE_FACCE || !t.classList.contains('faccia')) apriScheda(t.dataset.sessione);
     } else if (t.dataset.nuova) {
       apri('nuova=1');
       apriScheda(NUOVA);

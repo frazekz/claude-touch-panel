@@ -2,7 +2,12 @@
 
 A touchscreen status panel for Claude Code sessions, sitting on a 14.5" strip display under my main monitor.
 It shows which sessions are working, which are waiting for me and which are done. One tap opens a session on the
-main monitor or starts a new one by voice, without taking focus from the window I'm typing in.
+main monitor or starts a new one by voice.
+
+I built it for my own job as a marketing manager, so its data screens show marketing numbers, projects and tasks.
+The session part works for anyone who uses Claude Code. The data screens can be adapted to sales, engineering,
+administration or any other area: Projects and To do take any list from your data file, while the Status tiles are
+drawn for marketing figures and need a few changes (I'd ask Claude Code, which is how they were built).
 
 The GIFs and screenshots use **invented data**: a fictional e-bike brand, with made-up tasks, numbers and session
 names. This public edition is a **cleaned, reduced port** of the panel on my desk, not a drop-in copy of the live
@@ -36,7 +41,8 @@ its own. [Cyberviber](https://www.promptzone.com/henrik_nair/cyberviber-a-15-tou
 is a $15 touch screen whose tap brings the right terminal window forward.
 
 **Built for one display on one desk.** The layout is made for the 2560×720 Corsair Xeneon Edge, the strip's
-brightness follows the main monitor over DDC/CI, and the kiosk window never steals the keyboard focus.
+brightness follows the main monitor over DDC/CI, and browsing the panel doesn't take the text cursor away from the
+window you're typing in.
 [marcimastro98/Xenon](https://github.com/marcimastro98/Xenon) also started from the Xeneon Edge, as a general set of
 PC widgets that includes a Claude Code widget. [HermannBjorgvin/Clawdmeter](https://github.com/HermannBjorgvin/Clawdmeter)
 is a small ESP32 display for Claude Code usage.
@@ -63,8 +69,8 @@ itself, the card shows what you said, and **Send** starts the session.
 - **Messages:** the last message shows with its structure (headings, lists, bold), and the closing
   **"Your move"** line gets its own box. That line is what is left for you to do.
 
-On my desk I prefer to answer on the monitor, so tapping a face no longer opens this card. Today it opens from the
-address (`?scheda=<session id>`), and giving it back a tap target is a one-line change in `tocco()`.
+In the demo, tapping a face opens this card. On my desk I prefer to answer on the monitor, so there a tap only opens
+the session; add `?schede=1` to the page address to get the card on the panel too.
 
 | Dictating a new session | Answering a question (session card) |
 |---|---|
@@ -81,7 +87,8 @@ address (`?scheda=<session id>`), and giving it back a tap target is a one-line 
 
 The Status, Projects and To do screens are built around my marketing work (here with invented numbers). The panel
 doesn't compute any of that: it comes from a JSON file (see [Your own data](#your-own-data)). Take those screens as an
-example of what you can put there. The Office screen is **work in progress**: it reads an optional block of the same
+example: a sales team could show its pipeline and quotes, an engineering team its tickets and releases, an
+administration office its deadlines and invoices. The Office screen is **work in progress**: it reads an optional block of the same
 file and is not part of the setup steps below.
 
 ![Office screen (beta)](docs/office.gif)
@@ -101,8 +108,8 @@ Setup notes:
   a plain second screen.
 - **Touch mapped to the strip.** Windows' *Tablet PC Settings* tool (`MultiDigiMon -touch`) tells it which screen the
   touch belongs to. Without it, taps land on the main monitor.
-- **Edge in kiosk mode,** full screen on the strip, with its own profile folder. A tap on the strip doesn't take the
-  keyboard focus from the window you're typing in.
+- **Edge in kiosk mode,** full screen on the strip, with its own profile folder. Touching the strip doesn't take the
+  text cursor away from the window you're typing in; only a tap on a session brings the Claude window forward.
 - **Starts at login** with a shortcut in the Startup folder (`shell:startup`).
 
 ## The details I like most
